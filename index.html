@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Belajar Iqro &amp; Al-Qur'an — Mic Langsung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eef4f0; --surface:#ffffff; --surface2:#e3efe7; --ink:#14231b; --muted:#5a6d61;
+  --line:#d3e0d7; --brand:#0c6b4a; --brand-dark:#084c35; --brand-soft:#d9ece1;
+  --gold:#b8860b; --gold-soft:#f6ecd2; --good:#0c6b4a; --good-bg:#d9ece1;
+  --near:#92600a; --near-bg:#f6ecd2; --bad:#a83226; --bad-bg:#f7e0dc;
+  --shadow:0 10px 30px rgba(8,60,42,.08); --ar-size:2.6rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1511; --surface:#152019; --surface2:#1b2a20; --ink:#e8f1ea; --muted:#a3b5a8;
+    --line:#294034; --brand:#2fa878; --brand-dark:#0d3d2c; --brand-soft:#1c3829;
+    --gold:#e0b34e; --gold-soft:#38300f; --good:#5fd3a2; --good-bg:#1c3829;
+    --near:#e8c268; --near-bg:#38300f; --bad:#f0958a; --bad-bg:#3d1e1a;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{font:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ar{font-family:"Amiri",serif;direction:rtl;line-height:1.9}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#084c35,#0c6b4a 60%,#12805c);color:#f2f8f4;
+  border-radius:0 0 28px 28px;padding:34px 0 30px}
+.hero .pattern{position:absolute;inset:0;opacity:.14;pointer-events:none}
+.hero-in{position:relative;max-width:1120px;margin:0 auto;padding:0 16px;display:grid;gap:18px}
+@media(min-width:860px){.hero-in{grid-template-columns:1.15fr .85fr;align-items:center}}
+.hero h1{margin:0;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#f0cf7e}
+.hero p{margin:10px 0 0;color:#cfe6d8;max-width:34rem}
+.hero .bismillah{font-size:2rem;color:#f0cf7e;margin:0 0 6px;text-align:left;direction:rtl;width:max-content;max-width:100%}
+.mic-status{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:14px;padding:12px 14px;font-size:.92rem}
+.mic-status .dot{flex:none;width:11px;height:11px;border-radius:50%;background:#f0cf7e;margin-top:6px}
+.mic-status.ok .dot{background:#4fe0a8}
+.mic-status b{display:block}
+.mic-diag{display:block;margin-top:8px;font-size:.78rem;line-height:1.5;opacity:.9;overflow-wrap:anywhere}
+.mic-panel .mic-diag{color:var(--muted);background:var(--surface2);border-radius:10px;padding:8px 12px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-stats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+
+/* ---------- controls ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
+.toolbar .lbl{font-size:.85rem;font-weight:700;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.size-ctl{display:flex;align-items:center;gap:8px;margin-left:auto}
+.size-ctl button{width:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font-weight:800}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:6px;margin:14px 0 22px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:20}
+.tabs button{border:0;background:transparent;color:var(--muted);border-radius:13px;padding:8px 2px;font-weight:700;font-size:.88rem;
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
+.tabs button svg{width:20px;height:20px}
+.tabs button[aria-selected="true"]{background:var(--brand);color:#fff}
+@media(max-width:420px){.tabs button{font-size:.76rem}}
+
+/* ---------- general ---------- */
+h2{font-size:1.45rem;margin:26px 0 4px;letter-spacing:-.01em}
+h3{margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:46rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:700;background:var(--brand);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:3px 10px}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.note{font-size:.88rem;color:var(--muted)}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- mic panel ---------- */
+.mic-panel{background:var(--surface);border:2px solid var(--brand);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.mic-panel .head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.mic-ico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center}
+.mic-ico svg{width:20px;height:20px}
+.mic-panel .head b{font-size:1.05rem;display:block;line-height:1.25}
+.mic-panel .head small{color:var(--muted)}
+.target{background:var(--surface2);border-radius:16px;padding:18px 16px 12px;text-align:center;margin:12px 0}
+.target .ar{font-size:var(--ar-size);font-weight:700;margin:0}
+.target .latin{color:var(--muted);font-weight:600;margin:2px 0 4px}
+.target .arti{font-size:.9rem;color:var(--muted);margin:0 0 6px}
+.mic-big{width:100%;border:0;border-radius:16px;background:var(--brand);color:#fff;font-weight:800;font-size:1.08rem;
+  padding:16px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px}
+.mic-big svg{width:24px;height:24px;flex:none}
+.mic-big.listening{background:var(--bad);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(168,50,38,.45)}50%{box-shadow:0 0 0 12px rgba(168,50,38,0)}}
+@media (prefers-reduced-motion:reduce){.mic-big.listening{animation:none}html{scroll-behavior:auto}}
+.wave{display:none;align-items:center;justify-content:center;gap:4px;height:34px;margin-top:10px}
+.wave.on{display:flex}
+.wave i{width:5px;border-radius:3px;background:var(--brand);height:8px;animation:wv 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}
+.wave i:nth-child(5){animation-delay:.48s}.wave i:nth-child(6){animation-delay:.6s}.wave i:nth-child(7){animation-delay:.72s}
+@keyframes wv{0%,100%{height:8px}50%{height:30px}}
+@media (prefers-reduced-motion:reduce){.wave i{animation:none;height:16px}}
+.heard{margin-top:12px;background:var(--surface2);border-radius:14px;padding:12px 16px;display:none}
+.heard.on{display:block}
+.heard small{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem}
+.heard .ar{font-size:1.7rem;margin:0;text-align:right}
+.heard .live{color:var(--muted)}
+.msg{margin-top:12px;border-radius:14px;padding:12px 16px;font-size:.93rem;display:none}
+.msg.on{display:block}
+.msg.warn{background:var(--near-bg);color:var(--near)}
+.msg.err{background:var(--bad-bg);color:var(--bad)}
+.msg.ok{background:var(--good-bg);color:var(--good)}
+.msg b{display:block}
+.result{margin-top:16px;display:none}
+.result.on{display:block}
+.score-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.score-ring{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--surface2) 0)}
+.score-ring i{font-style:normal;background:var(--surface);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:1.15rem}
+.verdict{font-size:1.15rem;font-weight:800;margin:0}
+.verdict-sub{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;margin:14px 0 4px}
+.chip{border-radius:14px;padding:4px 14px 8px;text-align:center;border:1.5px solid transparent}
+.chip .ar{font-size:1.65rem;display:block;line-height:1.7}
+.chip small{font-size:.7rem;font-weight:800;letter-spacing:.03em;display:block;direction:ltr}
+.chip.good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.chip.near{background:var(--near-bg);color:var(--near);border-color:var(--near)}
+.chip.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.chip.miss{background:transparent;color:var(--muted);border-color:var(--line);border-style:dashed}
+.mic-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.mic-actions .btn{flex:1;min-width:140px}
+.type-check{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.type-check summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--muted);min-height:36px;display:flex;align-items:center}
+.type-check .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.type-check input{flex:1;min-width:180px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;
+  background:var(--surface);color:var(--ink);font-family:"Amiri",serif;font-size:1.3rem;direction:rtl}
+
+/* ---------- lessons ---------- */
+.jilid-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 12px}
+.jilid-head .num{font-family:"Amiri",serif;font-size:2.2rem;color:var(--gold);line-height:1}
+.jilid-head h2{margin:0}
+.jilid-head p{margin:0;color:var(--muted);font-size:.92rem;width:100%}
+@media(min-width:720px){.jilid-head p{width:auto}}
+.lesson-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;
+  color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);width:100%}
+.lesson-card:hover{border-color:var(--brand)}
+.lesson-card .tag{align-self:flex-start}
+.lesson-card .ar{font-size:1.9rem;color:var(--brand);text-align:right;line-height:1.6}
+.lesson-card h3{font-size:1.05rem}
+.lesson-card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.lesson-card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+.done-badge{color:var(--good)}
+.best{color:var(--gold)}
+.back{border:0;background:none;color:var(--brand);font-weight:800;padding:8px 0;display:inline-flex;gap:6px;align-items:center}
+.points{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.points li{display:flex;gap:10px;align-items:flex-start}
+.points li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg);margin-top:9px}
+.points .ar{font-size:1.35rem;line-height:1.5}
+.practice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.practice-grid button{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 8px 12px;color:var(--ink);text-align:center}
+.practice-grid button .ar{font-size:1.85rem;display:block;line-height:1.8}
+.practice-grid button small{color:var(--muted);font-weight:600}
+.practice-grid button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.detail-grid{display:grid;gap:18px;align-items:start}
+@media(min-width:920px){.detail-grid{grid-template-columns:1fr 1fr}.detail-grid .mic-panel{position:sticky;top:92px}}
+
+/* ---------- letters ---------- */
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.letters button{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:8px 4px 12px;color:var(--ink)}
+.letters button .ar{font-size:2.6rem;display:block;line-height:1.6;color:var(--brand)}
+.letters button b{display:block;font-size:.88rem}
+.letters button small{color:var(--muted);font-size:.76rem}
+.letters button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:12px}
+.forms div{background:var(--surface2);border-radius:12px;padding:6px 2px 10px}
+.forms .ar{font-size:1.9rem;display:block;line-height:1.7}
+.forms small{color:var(--muted);font-size:.72rem;font-weight:700}
+
+/* ---------- ayat ---------- */
+.surah-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ayat{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.ayat .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ayat .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.ayat .ar{font-size:calc(var(--ar-size) * .92);margin:8px 0 4px;text-align:right}
+.ayat .latin{color:var(--muted);font-weight:600;margin:0}
+.ayat .arti{margin:4px 0 0;font-size:.94rem}
+.ayat .read-btn{border:1px solid var(--brand);color:var(--brand);background:transparent;border-radius:999px;
+  padding:7px 16px;font-weight:800;font-size:.88rem;display:inline-flex;gap:6px;align-items:center}
+.ayat .read-btn svg{width:15px;height:15px}
+.ayat.active{border-color:var(--brand);border-width:2px}
+
+/* ---------- quiz / progress ---------- */
+.q-opts{display:grid;gap:10px;margin-top:16px}
+@media(min-width:640px){.q-opts{grid-template-columns:1fr 1fr}}
+.q-opts button{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);
+  font-weight:700;text-align:center}
+.q-opts button .ar{font-size:1.8rem;line-height:1.6}
+.q-opts button.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.q-opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.bar{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:6px;transition:width .4s}
+.stat-num{font-size:2rem;font-weight:800;line-height:1.1}
+table.hist{width:100%;border-collapse:collapse;font-size:.92rem}
+table.hist td,table.hist th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.hist .ar{font-size:1.3rem}
+@media(max-width:560px){table.hist th:nth-child(3),table.hist td:nth-child(3){display:none}}
+footer{color:var(--muted);font-size:.88rem;margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+.age-tip{background:var(--gold-soft);border-radius:16px;padding:14px 18px;margin:0 0 18px;font-size:.94rem}
+.age-tip b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="pattern" aria-hidden="true" width="100%" height="100%">
+    <defs><pattern id="geo" width="72" height="72" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#ffffff" stroke-width="1.4">
+        <rect x="18" y="18" width="36" height="36"/>
+        <rect x="18" y="18" width="36" height="36" transform="rotate(45 36 36)"/>
+        <circle cx="36" cy="36" r="5"/>
+      </g></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#geo)"/>
+  </svg>
+  <div class="hero-in">
+    <div>
+      <p class="bismillah ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h1>Tekan mic, baca, <em>langsung dikoreksi.</em></h1>
+      <p>Belajar Iqro sampai tartil Al-Qur'an untuk semua umur — tanpa rekam-rekam dulu. Suaramu didengar saat itu juga, lalu ditandai kata per kata: benar, hampir, atau belum tepat.</p>
+      <div class="hero-stats">
+        <span>6 jilid · 18 pelajaran</span><span>29 huruf hijaiyah</span><span>Surah pendek</span><span>Kuis berjenjang</span>
+      </div>
+    </div>
+    <div class="mic-status" id="micStatus" role="status">
+      <span class="dot"></span>
+      <span id="micStatusText"><b>Memeriksa mikrofon…</b>Sebentar ya.</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <span class="lbl" id="ageLbl">Untuk:</span>
+    <div class="seg" id="ageSeg" role="group" aria-labelledby="ageLbl"></div>
+    <div class="size-ctl" aria-label="Ukuran huruf Arab">
+      <span class="lbl">Huruf</span>
+      <button type="button" id="fontDown" aria-label="Perkecil huruf Arab">A−</button>
+      <button type="button" id="fontUp" aria-label="Perbesar huruf Arab">A+</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Bagian aplikasi"></nav>
+  <main id="app"></main>
+
+  <footer>
+    <p><b>Cara koreksinya bekerja:</b> pengenalan suara Chrome (bahasa Arab) mendengar bacaanmu secara langsung, lalu aplikasi membandingkan kata yang terdengar dengan teks target. Mesin ini memeriksa huruf dan kata — panjang mad, dengung ghunnah, dan makhraj yang halus belum bisa dinilainya dengan pasti. Untuk itu tetap tirukan murottal dan talaqqi kepada guru.</p>
+    <p>Teks ayat ditulis dengan ejaan latihan (imla'i) agar cocok dengan pengenalan suara; untuk membaca mushaf, biasakan juga ejaan Utsmani bersama guru. Progres di halaman ini berlaku selama sesi ini dibuka.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ================= data ================= */
+var LETTERS=[
+["ء","Hamzah","أ","hamzah","Pangkal tenggorokan"],["ا","Alif","أَلِف","alif","Rongga mulut, huruf mad"],
+["ب","Ba","بَاء","bā'","Dua bibir bertemu"],["ت","Ta","تَاء","tā'","Ujung lidah & pangkal gigi atas"],
+["ث","Tsa","ثَاء","tsā'","Ujung lidah di ujung gigi atas"],["ج","Jim","جِيم","jīm","Tengah lidah & langit-langit"],
+["ح","Ha","حَاء","ḥā'","Tengah tenggorokan"],["خ","Kha","خَاء","khā'","Ujung tenggorokan"],
+["د","Dal","دَال","dāl","Ujung lidah & pangkal gigi atas"],["ذ","Dzal","ذَال","dzāl","Ujung lidah di ujung gigi atas"],
+["ر","Ra","رَاء","rā'","Ujung lidah, sedikit bergetar"],["ز","Zai","زَاي","zāy","Ujung lidah & gigi bawah"],
+["س","Sin","سِين","sīn","Ujung lidah & gigi bawah, desis"],["ش","Syin","شِين","syīn","Tengah lidah, angin menyebar"],
+["ص","Shad","صَاد","ṣād","Seperti sin, lebih tebal"],["ض","Dhad","ضَاد","ḍād","Sisi lidah & gigi geraham"],
+["ط","Tha","طَاء","ṭā'","Seperti ta, lebih tebal"],["ظ","Zha","ظَاء","ẓā'","Seperti dzal, lebih tebal"],
+["ع","'Ain","عَيْن","'ain","Tengah tenggorokan"],["غ","Ghain","غَيْن","ghain","Ujung tenggorokan, berkumur"],
+["ف","Fa","فَاء","fā'","Gigi atas & bibir bawah"],["ق","Qaf","قَاف","qāf","Pangkal lidah & langit-langit lunak"],
+["ك","Kaf","كَاف","kāf","Pangkal lidah, lebih ke depan dari qaf"],["ل","Lam","لَام","lām","Ujung lidah & langit-langit"],
+["م","Mim","مِيم","mīm","Dua bibir, dengung di hidung"],["ن","Nun","نُون","nūn","Ujung lidah, dengung di hidung"],
+["ه","Ha","هَاء","hā'","Pangkal tenggorokan"],["و","Waw","وَاو","wāw","Dua bibir membulat"],
+["ي","Ya","يَاء","yā'","Tengah lidah & langit-langit"]];
+
+var JILID=[
+ {n:1,t:"Jilid 1 — Huruf & harakat",d:"Kenal huruf hijaiyah dan bunyi a–i–u."},
+ {n:2,t:"Jilid 2 — Sambung & mad",d:"Huruf yang bergandengan dan bacaan panjang."},
+ {n:3,t:"Jilid 3 — Tanwin, sukun, syaddah",d:"Bunyi -n, huruf mati, dan huruf dobel."},
+ {n:4,t:"Jilid 4 — Alif lam & waqaf",d:"Kata sandang al- dan tanda berhenti."},
+ {n:5,t:"Jilid 5 — Tajwid",d:"Hukum nun mati, mim mati, qalqalah, mad lanjutan."},
+ {n:6,t:"Jilid 6 — Expert & tartil",d:"Makhraj, bacaan khusus, dan membaca ayat dengan tartil."}];
+
+function L(id,j,t,lv,goal,ex,pts,items){return{id:id,j:j,t:t,lv:lv,goal:goal,ex:ex,pts:pts,items:items}}
+var LESSONS=[
+L("l1",1,"Huruf hijaiyah","Pemula","Mengenal nama dan bunyi huruf Arab.",
+ "Bahasa Arab dibaca dari kanan ke kiri. Ada 28 huruf hijaiyah, ditambah hamzah menjadi 29 bunyi yang perlu dikenali. Mulailah dari nama hurufnya — ucapkan dengan lantang dan jelas.",
+ ["Baca selalu dari kanan ke kiri.","Titik membedakan huruf: ب satu titik di bawah, ت dua di atas, ث tiga di atas.","Di tab Huruf ada papan lengkap 29 huruf beserta tempat keluarnya bunyi."],
+ [["أَلِف","alif",""],["بَاء","bā'",""],["تَاء","tā'",""],["ثَاء","tsā'",""],["جِيم","jīm",""],["حَاء","ḥā'",""]]),
+L("l2",1,"Fathah — bunyi a","Pemula","Membaca kata tiga huruf berharakat fathah.",
+ "Fathah adalah garis miring di atas huruf, bunyinya 'a' pendek. Baca tiap huruf dengan cepat dan tegas, jangan dipanjangkan dan jangan diayun-ayun.",
+ ["Fathah = a pendek: بَ ba, تَ ta.","Satu harakat itu pendek — kira-kira seketukan jari.","Ucapkan langsung kata utuhnya, tidak dieja."],
+ [["ذَهَبَ","dzahaba","pergi"],["خَرَجَ","kharaja","keluar"],["دَخَلَ","dakhala","masuk"],["رَجَعَ","raja'a","kembali"],["كَتَبَ","kataba","menulis"],["جَلَسَ","jalasa","duduk"]]),
+L("l3",1,"Kasrah & dammah — i dan u","Pemula","Membedakan bunyi a, i, dan u.",
+ "Kasrah garis miring di bawah huruf, bunyinya 'i'. Dammah seperti kepala waw kecil di atas, bunyinya 'u' dengan bibir membulat. Tiga harakat ini fondasi semua bacaan.",
+ ["بَ ba · بِ bi · بُ bu.","Dammah: bulatkan bibir, jangan jadi 'o'.","Perhatikan posisi tanda: kasrah selalu di bawah."],
+ [["عَلِمَ","'alima","mengetahui"],["شَرِبَ","syariba","minum"],["سَمِعَ","sami'a","mendengar"],["كُتِبَ","kutiba","dituliskan"],["خُلِقَ","khuliqa","diciptakan"],["نُصِرَ","nushira","ditolong"]]),
+L("l4",2,"Huruf sambung","Pemula","Mengenali bentuk huruf di awal, tengah, dan akhir kata.",
+ "Kebanyakan huruf Arab bisa disambung dan bentuknya berubah tergantung posisinya. Enam huruf tidak mau menyambung ke huruf sesudahnya: ا د ذ ر ز و.",
+ ["Huruf bandel (tidak menyambung ke sesudahnya): ا د ذ ر ز و.","ع dan غ berubah banyak di tengah kata — latih pelan-pelan.","Lihat bentuk sambung tiap huruf di tab Huruf."],
+ [["سَلِمَ","salima","selamat"],["حَسُنَ","hasuna","baik"],["عَمِلَ","'amila","beramal"],["نَجَحَ","najaha","berhasil"],["فَهِمَ","fahima","paham"],["صَدَقَ","shadaqa","jujur"]]),
+L("l5",2,"Mad alif — panjang dua harakat","Dasar","Membaca fathah yang diikuti alif sebagai 'ā' panjang.",
+ "Fathah yang diikuti alif dibaca panjang dua harakat: بَا bā. Ini mad thabi'i (mad asli). Panjangnya konsisten — tidak satu, tidak tiga.",
+ ["Mad thabi'i = 2 harakat, selalu.","Alif mad tidak berharakat dan huruf sebelumnya berfathah.","Jaga tempo: yang pendek tetap pendek, yang panjang tepat dua."],
+ [["قَالَ","qāla","berkata"],["كَانَ","kāna","adalah"],["نَامَ","nāma","tidur"],["قَامَ","qāma","berdiri"],["سَارَ","sāra","berjalan"],["بَابٌ","bābun","pintu"]]),
+L("l6",2,"Mad ya & mad waw","Dasar","Kasrah + ya mati dan dammah + waw mati.",
+ "Kasrah diikuti ya mati dibaca 'ī' panjang, dammah diikuti waw mati dibaca 'ū' panjang. Keduanya juga mad thabi'i, dua harakat.",
+ ["بِي bī · بُو bū.","Ya dan waw mad tidak berharakat.","Bedakan فِي fī (panjang) dengan فِ fi (pendek)."],
+ [["فِيهِ","fīhi","di dalamnya"],["قِيلَ","qīla","dikatakan"],["كَبِيرٌ","kabīrun","besar"],["يَقُولُ","yaqūlu","dia berkata"],["غَفُورٌ","ghafūrun","Maha Pengampun"],["نُورٌ","nūrun","cahaya"]]),
+L("l7",3,"Tanwin — bunyi -n","Dasar","Fathatain, kasratain, dan dammatain di akhir kata.",
+ "Tanwin adalah harakat dobel di akhir kata yang berbunyi -an, -in, -un. Bunyi n-nya jelas tapi ringan, dan tanwin hanya ada di kata benda.",
+ ["بًا ban · بٍ bin · بٌ bun.","Fathatain biasanya ditulis dengan alif tambahan: كِتَابًا.","Saat berhenti (waqaf), tanwin selain fathatain hilang bunyinya."],
+ [["كِتَابٌ","kitābun","kitab"],["رَجُلٌ","rajulun","seorang laki-laki"],["عِلْمًا","'ilman","ilmu"],["سَلَامٌ","salāmun","keselamatan"],["نُورٍ","nūrin","cahaya"],["بَيْتًا","baitan","rumah"]]),
+L("l8",3,"Sukun — huruf mati","Dasar","Membaca huruf tanpa harakat dengan tegas.",
+ "Sukun (lingkaran kecil) membuat huruf mati: bunyinya berhenti di huruf itu. Ucapkan dengan tegas dan jelas, jangan ditambah bunyi vokal samar sesudahnya.",
+ ["مِنْ min — n-nya mati, bukan 'mini'.","Huruf mati harus terdengar jelas, tidak ditelan.","Hati-hati huruf mati di tengah kata: مَسْجِدٌ masjidun."],
+ [["مَسْجِدٌ","masjidun","masjid"],["يَعْلَمُ","ya'lamu","dia mengetahui"],["نَصْرٌ","nashrun","pertolongan"],["حَمْدٌ","hamdun","pujian"],["عَبْدٌ","'abdun","hamba"],["يَكْتُبُ","yaktubu","dia menulis"]]),
+L("l9",3,"Syaddah — huruf dobel","Dasar","Menekan huruf bersyaddah sebagai dua huruf.",
+ "Syaddah (tanda seperti w kecil) berarti huruf itu dobel: yang pertama mati, yang kedua berharakat. Tekan sebentar di hurufnya, terutama nun dan mim bersyaddah yang wajib dengung (ghunnah) dua harakat.",
+ ["إِنَّ inna — nun ditekan dan berdengung.","Syaddah + fathah di atas, syaddah + kasrah tandanya di bawah syaddah.","Nun & mim bersyaddah: dengung 2 harakat."],
+ [["إِنَّ","inna","sesungguhnya"],["رَبِّي","rabbī","Tuhanku"],["حَقٌّ","haqqun","kebenaran"],["مُحَمَّدٌ","muhammadun","Muhammad"],["جَنَّةٌ","jannatun","surga"],["أُمٌّ","ummun","ibu"]]),
+L("l10",4,"Alif lam qamariyah & syamsiyah","Menengah","Kapan 'al-' dibaca jelas, kapan melebur.",
+ "Alif lam sebelum huruf qamariyah dibaca jelas (al-qamar). Sebelum 14 huruf syamsiyah, lam-nya melebur dan huruf berikutnya bersyaddah (asy-syams).",
+ ["Syamsiyah: ت ث د ذ ر ز س ش ص ض ط ظ ل ن — lam melebur.","Qamariyah: huruf sisanya — lam dibaca jelas.","Tanda gampangnya: ada syaddah sesudah al- berarti syamsiyah."],
+ [["الْقَمَرُ","al-qamaru","bulan"],["الشَّمْسُ","asy-syamsu","matahari"],["الْكِتَابُ","al-kitābu","kitab itu"],["النُّورُ","an-nūru","cahaya itu"],["الْبَابُ","al-bābu","pintu itu"],["الرَّحْمَنُ","ar-rahmānu","Yang Maha Pengasih"]]),
+L("l11",4,"Hamzah washal & lafzul jalalah","Menengah","Memulai bacaan dan mengucapkan nama Allah.",
+ "Hamzah washal (ٱ) dibaca saat memulai, gugur saat disambung. Lafzul jalalah اللَّه dibaca tebal (tafkhim) sesudah fathah/dammah, dan tipis (tarqiq) sesudah kasrah.",
+ ["بِسْمِ اللَّهِ — sesudah kasrah, 'llāh' tipis.","هُوَ اللَّهُ — sesudah dammah, 'llāh' tebal.","Hamzah washal di tengah kalimat tidak dibaca."],
+ [["بِسْمِ اللَّهِ","bismillāh","dengan nama Allah"],["الْحَمْدُ لِلَّهِ","alhamdu lillāh","segala puji bagi Allah"],["اللَّهُ أَكْبَرُ","allāhu akbar","Allah Maha Besar"],["هُوَ اللَّهُ","huwallāh","Dia-lah Allah"],["اِقْرَأْ","iqra'","bacalah"],["اُدْعُ","ud'u","berdoalah"]]),
+L("l12",4,"Waqaf — cara berhenti","Menengah","Mematikan huruf terakhir dan membaca tanda waqaf.",
+ "Berhenti di akhir ayat atau tanda waqaf: huruf terakhir dimatikan. Ta marbutah (ة) berubah jadi bunyi h, dan fathatain dibaca panjang dua harakat.",
+ ["Tanda: م wajib berhenti · لا jangan berhenti · ج boleh · صلى lebih baik lanjut · قلى lebih baik berhenti.","جَنَّةٌ berhenti jadi 'jannah'.","عِلْمًا berhenti jadi 'ilmā' (panjang dua)."],
+ [["عَلِيمٌ حَكِيمٌ","'alīmun hakīm","Maha Mengetahui lagi Maha Bijaksana"],["غَفُورٌ رَحِيمٌ","ghafūrun rahīm","Maha Pengampun lagi Maha Penyayang"],["سَمِيعٌ بَصِيرٌ","samī'un bashīr","Maha Mendengar lagi Maha Melihat"],["وَاللَّهُ أَعْلَمُ","wallāhu a'lam","dan Allah lebih mengetahui"]]),
+L("l13",5,"Nun mati & tanwin","Tajwid","Izhar, idgham, iqlab, dan ikhfa.",
+ "Empat hukum nun mati/tanwin tergantung huruf sesudahnya. Izhar dibaca jelas, idgham melebur, iqlab berubah jadi mim samar, ikhfa disamarkan dengan dengung.",
+ ["Izhar halqi: ء ه ع ح غ خ — nun jelas.","Idgham bighunnah: ي ن م و · bila ghunnah: ل ر.","Iqlab: bertemu ب · Ikhfa: 15 huruf sisanya, dengung 2 harakat."],
+ [["أَنْعَمْتَ","an'amta","izhar — nun jelas"],["مَنْ يَقُولُ","may yaqūlu","idgham bighunnah"],["مِنْ رَبِّهِمْ","mir rabbihim","idgham bila ghunnah"],["مِنْ بَعْدِ","mim ba'di","iqlab"],["مِنْ قَبْلُ","ming qablu","ikhfa"],["عَلِيمًا حَكِيمًا","'alīman hakīmā","izhar"]]),
+L("l14",5,"Mim mati","Tajwid","Ikhfa syafawi, idgham mimi, izhar syafawi.",
+ "Mim mati punya tiga hukum: bertemu ba disamarkan dengan dengung, bertemu mim melebur, bertemu huruf lain dibaca jelas — paling hati-hati sebelum waw dan fa agar mim tidak hilang.",
+ ["Ikhfa syafawi: مْ + ب.","Idgham mimi: مْ + م, dengung 2 harakat.","Izhar syafawi: selain itu — mim jelas."],
+ [["تَرْمِيهِمْ بِحِجَارَةٍ","tarmīhim bihijārah","ikhfa syafawi"],["لَهُمْ مَا","lahum mā","idgham mimi"],["لَهُمْ فِيهَا","lahum fīhā","izhar syafawi"],["عَلَيْهِمْ وَلَا","'alaihim wa lā","izhar syafawi"]]),
+L("l15",5,"Qalqalah & mad lanjutan","Tajwid","Huruf memantul dan mad yang lebih panjang.",
+ "Huruf qalqalah ق ط ب ج د memantul saat mati — kecil di tengah kata (sughra), besar saat berhenti (kubra). Mad bertemu hamzah atau sukun dibaca lebih panjang dari dua harakat.",
+ ["Qalqalah: ق ط ب ج د (quthbu jaddin).","Mad wajib muttasil 4–5 harakat: جَاءَ.","Mad lazim 6 harakat: الضَّالِّينَ."],
+ [["قَدْ أَفْلَحَ","qad aflaha","qalqalah sughra"],["لَمْ يَلِدْ","lam yalid","qalqalah kubra saat berhenti"],["جَاءَ","jā'a","mad wajib muttasil"],["السَّمَاءِ","as-samā'i","mad wajib muttasil"],["يَجْعَلُ","yaj'alu","qalqalah sughra"],["مُحِيطٌ","muhīth","mad 'aridh saat berhenti"]]),
+L("l16",6,"Makhraj & sifat huruf","Expert","Tempat keluar dan sifat tiap huruf.",
+ "Level expert membedakan huruf yang mirip dari makhrajnya: tenggorokan (ء ه ع ح غ خ), lidah, dua bibir, rongga mulut, dan pangkal hidung untuk ghunnah. Huruf tebal (خ ص ض غ ط ق ظ) diucapkan dengan pangkal lidah terangkat.",
+ ["Huruf tebal (isti'la): خ ص ض غ ط ق ظ.","Bedakan س–ص, ت–ط, ذ–ظ, ح–ه, ع–ء.","Ra tebal bila berfathah/dammah, tipis bila berkasrah."],
+ [["الصِّرَاطَ","ash-shirātha","shad & tha tebal"],["قَلْبٌ","qalbun","qaf dari pangkal lidah"],["حَقٌّ","haqqun","ha tengah tenggorokan"],["غَفُورٌ","ghafūrun","ghain berkumur"],["عَيْنٌ","'ainun","'ain tengah tenggorokan"],["طَاهِرٌ","thāhirun","tha tebal"]]),
+L("l17",6,"Bacaan khusus (gharib)","Expert","Imalah, isymam, saktah, dan tashil.",
+ "Ada bacaan khusus dalam riwayat Hafs yang hanya bisa dipastikan lewat talaqqi: imalah pada 'majrēhā' (Hud 41), isymam pada 'ta'mannā' (Yusuf 11), saktah di empat tempat, dan tashil pada 'a-a'jamiyyun' (Fushshilat 44). Mic tidak bisa menilai ini — latih kata-katanya di sini, sempurnakan bersama guru.",
+ ["Imalah: fathah dimiringkan ke kasrah — hanya di Hud ayat 41.","Saktah: berhenti sejenak tanpa napas, 4 tempat.","Tanda-tanda ini ada di mushaf; kenali simbolnya bersama guru."],
+ [["بِسْمِ اللَّهِ مَجْرَاهَا","bismillāhi majrēhā","imalah — Hud 41"],["لَا تَأْمَنَّا","lā ta'mannā","isymam — Yusuf 11"],["عِوَجًا قَيِّمًا","'iwajā qayyimā","saktah — Al-Kahf 1–2"],["مَنْ رَاقٍ","man rāq","saktah — Al-Qiyamah 27"]]),
+L("l18",6,"Tartil — membaca ayat utuh","Expert","Pelan, jelas, dan menjaga semua hak huruf.",
+ "Tartil adalah membaca dengan pelan dan jelas, memberi tiap huruf haknya: makhraj, sifat, mad, dan dengung. Jaga napas, rencanakan waqaf, dan jangan terburu-buru. Lanjutkan latihan ayat utuh di tab Ayat.",
+ ["Konsistensi mad dan ghunnah lebih penting daripada kecepatan.","Berhenti di tempat yang maknanya utuh.","Ulangi satu ayat sampai lancar sebelum lanjut."],
+ [["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","alhamdu lillāhi rabbil 'ālamīn","Al-Fatihah 2"],["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","iyyāka na'budu wa iyyāka nasta'īn","Al-Fatihah 5"],["قُلْ هُوَ اللَّهُ أَحَدٌ","qul huwallāhu ahad","Al-Ikhlas 1"],["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ","idzā jā'a nashrullāhi wal fath","An-Nashr 1"]])];
+
+var SURAHS=[
+{name:"Al-Fatihah",ar:"الْفَاتِحَة",info:"7 ayat · pembuka Al-Qur'an",ayat:[
+["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","bismillāhir-rahmānir-rahīm","Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."],
+["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","alhamdu lillāhi rabbil-'ālamīn","Segala puji bagi Allah, Tuhan seluruh alam."],
+["الرَّحْمَٰنِ الرَّحِيمِ","ar-rahmānir-rahīm","Yang Maha Pengasih lagi Maha Penyayang."],
+["مَالِكِ يَوْمِ الدِّينِ","māliki yaumid-dīn","Pemilik hari pembalasan."],
+["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","iyyāka na'budu wa iyyāka nasta'īn","Hanya kepada Engkau kami menyembah dan hanya kepada Engkau kami mohon pertolongan."],
+["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","ihdinash-shirāthal-mustaqīm","Tunjukilah kami jalan yang lurus."],
+["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","shirāthalladzīna an'amta 'alaihim ghairil-maghdhūbi 'alaihim wa ladh-dhāllīn","Jalan orang-orang yang Engkau beri nikmat, bukan yang dimurkai dan bukan yang sesat."]]},
+{name:"Al-Ikhlas",ar:"الْإِخْلَاص",info:"4 ayat · keesaan Allah",ayat:[
+["قُلْ هُوَ اللَّهُ أَحَدٌ","qul huwallāhu ahad","Katakanlah: Dia-lah Allah, Yang Maha Esa."],
+["اللَّهُ الصَّمَدُ","allāhush-shamad","Allah tempat bergantung segala sesuatu."],
+["لَمْ يَلِدْ وَلَمْ يُولَدْ","lam yalid wa lam yūlad","Dia tidak beranak dan tidak diperanakkan."],
+["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","wa lam yakul lahū kufuwan ahad","Dan tidak ada sesuatu pun yang setara dengan Dia."]]},
+{name:"Al-'Ashr",ar:"الْعَصْر",info:"3 ayat · demi masa",ayat:[
+["وَالْعَصْرِ","wal-'ashr","Demi masa."],
+["إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ","innal-insāna lafī khusr","Sesungguhnya manusia benar-benar dalam kerugian."],
+["إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","illalladzīna āmanū wa 'amilush-shālihāti wa tawāshau bil-haqqi wa tawāshau bish-shabr","Kecuali orang-orang yang beriman, beramal saleh, saling menasihati dalam kebenaran dan kesabaran."]]},
+{name:"An-Nashr",ar:"النَّصْر",info:"3 ayat · pertolongan Allah",ayat:[
+["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ","idzā jā'a nashrullāhi wal-fath","Apabila telah datang pertolongan Allah dan kemenangan."],
+["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا","wa ra'aitan-nāsa yadkhulūna fī dīnillāhi afwājā","Dan engkau melihat manusia masuk agama Allah berbondong-bondong."],
+["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا","fasabbih bihamdi rabbika wastaghfirh, innahū kāna tawwābā","Maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya; sungguh Dia Maha Penerima tobat."]]}];
+
+var QUIZ=[
+{q:"Huruf ini namanya apa?",ar:"ث",opts:["Ta","Tsa","Ba","Nun"],a:1,lv:"Pemula",why:"Tiga titik di atas = tsa."},
+{q:"Bunyi fathah adalah…",ar:"بَ",opts:["bi","bu","ba","bā"],a:2,lv:"Pemula",why:"Fathah berbunyi a pendek."},
+{q:"Kata ini dibaca…",ar:"كَتَبَ",opts:["kutiba","kataba","katabā","kitaba"],a:1,lv:"Pemula",why:"Semua berfathah: ka-ta-ba."},
+{q:"Mad thabi'i dibaca berapa harakat?",ar:"قَالَ",opts:["1","2","4","6"],a:1,lv:"Dasar",why:"Mad asli selalu 2 harakat."},
+{q:"Huruf yang tidak menyambung ke huruf sesudahnya:",ar:"",opts:["ب","س","ر","م"],a:2,lv:"Dasar",why:"ا د ذ ر ز و tidak menyambung ke sesudahnya.",arOpts:true},
+{q:"Tanwin pada kata ini berbunyi…",ar:"كِتَابٌ",opts:["-an","-in","-un","-ā"],a:2,lv:"Dasar",why:"Dammatain = -un."},
+{q:"Nun bersyaddah wajib…",ar:"إِنَّ",opts:["dibaca cepat","dengung 2 harakat","dihilangkan","dipantulkan"],a:1,lv:"Dasar",why:"Nun & mim bersyaddah wajib ghunnah 2 harakat."},
+{q:"الشَّمْسُ termasuk alif lam…",ar:"الشَّمْسُ",opts:["qamariyah","syamsiyah","wasliyah","lazimah"],a:1,lv:"Menengah",why:"Lam melebur ke syin yang bersyaddah."},
+{q:"مِنْ بَعْدِ hukumnya…",ar:"مِنْ بَعْدِ",opts:["izhar","idgham","iqlab","ikhfa"],a:2,lv:"Tajwid",why:"Nun mati bertemu ba = iqlab."},
+{q:"Huruf qalqalah adalah…",ar:"",opts:["ي ن م و","ق ط ب ج د","ء ه ع ح غ خ","خ ص ض غ ط ق ظ"],a:1,lv:"Tajwid",why:"Quthbu jaddin: qaf, tha, ba, jim, dal.",arOpts:true},
+{q:"Mad lazim dibaca berapa harakat?",ar:"الضَّالِّينَ",opts:["2","4","5","6"],a:3,lv:"Tajwid",why:"Mad lazim 6 harakat."},
+{q:"Imalah dalam riwayat Hafs ada di…",ar:"",opts:["Al-Fatihah 7","Hud 41","Yusuf 11","Al-Kahf 1"],a:1,lv:"Expert",why:"'Majrēhā' di Hud ayat 41."}];
+
+var AGES={
+ anak:{t:"Anak",tip:"<b>Untuk anak:</b> cukup 5–10 menit sekali duduk, satu kata dulu. Tekan mic, baca dengan suara keras dan ceria — skor berapa pun, rayakan usaha-nya.",size:3.0},
+ remaja:{t:"Remaja",tip:"<b>Untuk remaja:</b> kejar skor 100 di tiap kata sebelum lanjut jilid. Latihan ayat utuh di tab Ayat bagus untuk hafalan surah pendek.",size:2.6},
+ dewasa:{t:"Dewasa",tip:"<b>Untuk dewasa:</b> mulai dari jilid yang terasa pas, tidak harus dari awal. Fokuskan tajwid di Jilid 5 lalu uji di ayat utuh.",size:2.6},
+ lansia:{t:"Lansia",tip:"<b>Untuk lansia:</b> huruf dibuat besar dan tombol mic-nya lebar. Baca pelan-pelan saja, satu kata sekali tekan — tidak ada buru-buru.",size:3.4}};
+
+/* ================= state ================= */
+var state={view:"belajar",age:"dewasa",lesson:null,letter:1,surah:0,arSize:2.6,
+  target:null,attempts:[],best:{},done:{},quiz:null,quizScore:null};
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>';
+
+/* ================= Arabic matching ================= */
+function normalizeAr(s){
+  return String(s||"")
+    .replace(/[ً-ٰٟۖ-ۭـ]/g,"")
+    .replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ء/g,"")
+    .replace(/[^\u0621-\u064A\s]/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function lev(a,b){
+  var m=a.length,n=b.length,i,j,d=[];
+  for(i=0;i<=m;i++){d[i]=[i]} for(j=0;j<=n;j++){d[0][j]=j}
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function wordSim(a,b){ if(!a||!b)return 0; if(a===b)return 1;
+  return 1-lev(a,b)/Math.max(a.length,b.length); }
+function evaluate(targetAr,heard){
+  var T=targetAr.trim().split(/\s+/), Tn=T.map(normalizeAr);
+  var H=normalizeAr(heard).split(" ").filter(Boolean);
+  /* DP alignment: match / skip-target (miss) / skip-heard (extra) */
+  var m=Tn.length,n=H.length,i,j,dp=[],bt=[];
+  for(i=0;i<=m;i++){dp[i]=[];bt[i]=[];for(j=0;j<=n;j++){dp[i][j]=-1e9;bt[i][j]=""}}
+  dp[0][0]=0;
+  for(i=0;i<=m;i++)for(j=0;j<=n;j++){
+    if(dp[i][j]<=-1e8)continue;
+    if(i<m&&j<n){var s=wordSim(Tn[i],H[j]),v=dp[i][j]+(s>=0.45?2*s:-0.6);
+      if(v>dp[i+1][j+1]){dp[i+1][j+1]=v;bt[i+1][j+1]="m"}}
+    if(i<m&&dp[i][j]-0.8>dp[i+1][j]){dp[i+1][j]=dp[i][j]-0.8;bt[i+1][j]="t"}
+    if(j<n&&dp[i][j]-0.8>dp[i][j+1]){dp[i][j+1]=dp[i][j]-0.8;bt[i][j+1]="h"}
+  }
+  var words=T.map(function(w){return{ar:w,status:"miss",heard:""}});
+  i=m;j=n;
+  while(i>0||j>0){var b=bt[i][j];
+    if(b==="m"){var sim=wordSim(Tn[i-1],H[j-1]);
+      words[i-1].heard=H[j-1];
+      words[i-1].status=sim===1?"good":(sim>=0.6?"near":"bad");i--;j--;}
+    else if(b==="t"){i--} else if(b==="h"){j--} else break;
+  }
+  var pts=words.reduce(function(s,w){return s+(w.status==="good"?1:w.status==="near"?0.5:0)},0);
+  return {words:words,score:m?Math.round(pts/m*100):0,heard:heard};
+}
+
+/* ================= speech recognition (mic langsung) ================= */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var rec=null,listening=false,finalText="",interimText="",alternatives=[],gotResult=false,recError="";
+var isFramed=(function(){try{return window.self!==window.top}catch(e){return true}})();
+var permState="belum diketahui",lastMicError="\u2014";
+function diagText(){
+  return "Diagnostik mic \u2014 berbingkai: "+(isFramed?"ya":"tidak")
+    +" \u00b7 konteks aman (https): "+(window.isSecureContext?"ya":"tidak")
+    +" \u00b7 pengenalan suara: "+(SR?"ada":"tidak ada")
+    +" \u00b7 izin mikrofon: "+permState
+    +" \u00b7 error terakhir: "+lastMicError;
+}
+function paintDiag(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mic-diag]"),function(el){el.textContent=diagText()});
+}
+function refreshMicPermission(){
+  if(!navigator.permissions||!navigator.permissions.query){permState="tidak bisa dicek";paintDiag();return}
+  navigator.permissions.query({name:"microphone"}).then(function(p){
+    permState=p.state; paintDiag();
+    p.onchange=function(){permState=p.state;paintDiag()};
+  }).catch(function(){permState="tidak bisa dicek";paintDiag()});
+}
+function setMicStatus(){
+  refreshMicPermission();
+  var box=document.getElementById("micStatus"),tx=document.getElementById("micStatusText");
+  if(SR){box.classList.add("ok");
+    tx.innerHTML="<b>Mic langsung tersedia di browser ini</b>Tekan tombol mic di latihan mana pun, izinkan mikrofon kalau Chrome bertanya, lalu langsung baca. Paling lancar di Chrome dengan internet aktif.<span class=\"mic-diag\" data-mic-diag></span>";
+  }else{
+    tx.innerHTML="<b>Browser ini belum mendukung mic langsung</b>Buka halaman ini di <b>Google Chrome</b> (Android atau komputer) supaya tombol mic bisa mendengar bacaanmu. Materi dan kuis tetap bisa dipakai di sini.<span class=\"mic-diag\" data-mic-diag></span>";
+  }
+  paintDiag();
+}
+function stopRec(){ if(rec){try{rec.stop()}catch(e){}} }
+function startListening(){
+  var btn=document.getElementById("micBtn"); if(!btn||!state.target)return;
+  if(listening){stopRec();return}
+  if(!SR){lastMicError="SpeechRecognition tidak tersedia";paintDiag();
+    showMsg("err","Mic langsung tidak tersedia di browser ini.",
+    "Buka halaman ini di Google Chrome di HP atau komputer, lalu tekan tombol mic lagi. Sementara itu, kamu bisa memakai \u201cCek dengan teks\u201d di bawah.");return}
+  hideMsg(); hideResult();
+  /* Pengenalan suara dimulai langsung dan sinkron dari ketukan ini.
+     Dulu ketukan pertama hanya meminta izin lewat getUserMedia dan
+     stream mikrofonnya ditahan tetap hidup, lalu pengenalan suara baru
+     dimulai pada ketukan berikutnya selagi mikrofon masih dipegang
+     stream itu \u2014 di Chrome Android itu bisa membuat pengenalan suara
+     ditolak. Sekarang Chrome sendiri yang meminta izin saat mic
+     dimulai, tanpa perantara dan tanpa ketukan kedua. */
+  beginRecognition();
+}
+function beginRecognition(){
+  finalText="";interimText="";alternatives=[];gotResult=false;recError="";
+  rec=new SR();
+  rec.lang="ar-SA"; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=3;
+  rec.onstart=function(){listening=true;paintListening(true);
+    showHeard("","Mendengarkan… baca sekarang, pelan dan jelas.");};
+  rec.onresult=function(ev){
+    interimText=""; var alts=[];
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var r=ev.results[i];
+      if(r.isFinal){ finalText+=(finalText?" ":"")+r[0].transcript.trim();
+        for(var k=0;k<r.length;k++)alts.push(r[k].transcript.trim());
+      } else interimText+=r[0].transcript;
+    }
+    if(alts.length)alternatives=alts;
+    gotResult=true;
+    showHeard((finalText+" "+interimText).trim(),"");
+    /* live word feedback while speaking */
+    var heardNow=(finalText+" "+interimText).trim();
+    if(heardNow)paintResult(evaluate(state.target.ar,heardNow),true);
+  };
+  rec.onerror=function(ev){recError=ev.error||"unknown";lastMicError=recError;paintDiag()};
+  rec.onend=function(){
+    listening=false;paintListening(false);refreshMicPermission();
+    var heard=(finalText||interimText).trim();
+    if(recError&&!heard){handleRecError(recError);return}
+    if(!heard){showMsg("warn","Belum ada suara yang terdengar.",
+      "Dekatkan HP, tekan mic lagi, lalu baca dengan suara keras dan jelas.");hideHeard();return}
+    /* pick the alternative that best matches the target */
+    var cands=[heard].concat(alternatives).filter(Boolean);
+    var bestEv=null;
+    cands.forEach(function(c){var e=evaluate(state.target.ar,c);
+      if(!bestEv||e.score>bestEv.score)bestEv=e});
+    finishAttempt(bestEv);
+  };
+  try{rec.start()}catch(e){
+    lastMicError=(e&&e.name)||"start gagal"; paintDiag();
+    showMsg("err","Mic belum bisa dimulai ("+lastMicError+").","Tunggu sebentar lalu tekan tombol mic lagi.");
+  }
+}
+function handleRecError(code){
+  hideHeard(); lastMicError=code; paintDiag(); refreshMicPermission();
+  if(code==="not-allowed"||code==="service-not-allowed"){
+    if(isFramed){
+      showMsg("err","Mic ditolak sebelum sempat bertanya ("+code+").",
+      "Halaman ini sedang tampil di dalam bingkai pembungkus, dan bingkai itu yang menentukan boleh-tidaknya mikrofon \u2014 kalau bingkainya tidak mengizinkan mikrofon, mengubah izin situs di Chrome tidak akan mengubah hasil ini, jadi tidak perlu diutak-atik lagi. Tolong screenshot baris \u201cDiagnostik mic\u201d di bawah tombol mic dan kirimkan, supaya bisa dipastikan apakah yang memblokir memang bingkainya. Materi, kuis, dan \u201cCek dengan teks\u201d tetap bisa dipakai.");
+    }else{
+      showMsg("err","Izin mikrofon ditolak Chrome ("+code+").",
+      "Klik ikon pengaturan di sebelah alamat situs \u2192 Izin situs \u2192 Mikrofon \u2192 Izinkan, lalu muat ulang halaman ini dan tekan mic lagi. Di komputer, pastikan juga Chrome diizinkan memakai mikrofon di pengaturan privasi sistem dan mic tidak sedang dipakai aplikasi lain.");
+    }
+  }else if(code==="no-speech"){
+    showMsg("warn","Belum ada suara yang terdengar.","Tekan mic lagi dan langsung baca dengan suara keras.");
+  }else if(code==="audio-capture"){
+    showMsg("err","Mikrofon tidak ditemukan.","Periksa apakah mic HP/komputermu aktif dan tidak dipakai aplikasi lain.");
+  }else if(code==="network"){
+    showMsg("err","Pengenalan suara butuh internet.","Periksa koneksimu, lalu tekan mic lagi.");
+  }else if(code==="aborted"){
+    showMsg("warn","Mic berhenti.","Tekan tombol mic untuk mulai lagi.");
+  }else{
+    showMsg("err","Mic bermasalah ("+code+").","Coba tekan mic lagi, atau muat ulang halaman ini di Chrome.");
+  }
+}
+/* ================= mic panel ================= */
+function micPanelHTML(){
+  var t=state.target; if(!t)return "";
+  return '<section class="mic-panel" id="micPanel" aria-label="Koreksi otomatis dengan mic langsung">'
+  +'<div class="head"><span class="mic-ico">'+MIC_SVG+'</span><span><b>Koreksi otomatis — mic langsung</b>'
+  +'<small>'+esc(t.label||"Baca keras-keras, pelan dan jelas. Tanpa rekam dulu.")+'</small></span></div>'
+  +'<div class="target"><p class="ar" lang="ar">'+esc(t.ar)+'</p>'
+  +(t.latin?'<p class="latin">'+esc(t.latin)+'</p>':"")
+  +(t.arti?'<p class="arti">'+esc(t.arti)+'</p>':"")+'</div>'
+  +'<button type="button" class="mic-big" id="micBtn">'+MIC_SVG+'<span id="micBtnText">Tekan &amp; langsung baca</span></button>'
+  +'<div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+  +'<div class="heard" id="heardBox"><small>Yang terdengar</small><p class="ar" lang="ar" id="heardText"></p><p class="note" id="heardHint" style="margin:0"></p></div>'
+  +'<div class="msg" id="micMsg" role="alert"></div>'
+  +'<span class="mic-diag" data-mic-diag>'+esc(diagText())+'</span>'
+  +'<div class="result" id="micResult" aria-live="polite"></div>'
+  +'<details class="type-check"><summary>Tidak bisa pakai mic? Cek dengan teks</summary>'
+  +'<p class="note" style="margin:4px 0 0">Ketik bacaanmu dengan huruf Arab, lalu periksa dengan penilaian yang sama.</p>'
+  +'<div class="row"><input id="typeInput" lang="ar" placeholder="اكتب هنا" aria-label="Ketik bacaan dalam huruf Arab">'
+  +'<button type="button" class="btn ghost" id="typeBtn">Periksa</button></div></details>'
+  +'<p class="note" style="margin:14px 0 0">Mesin memeriksa huruf dan kata yang terdengar. Panjang mad, dengung, dan makhraj halus belum bisa dinilainya dengan pasti — untuk itu tetap tirukan murottal dan talaqqi kepada guru.</p>'
+  +'</section>';
+}
+function bindMic(){
+  var b=document.getElementById("micBtn"); if(!b)return;
+  b.addEventListener("click",startListening);
+  var tb=document.getElementById("typeBtn");
+  if(tb)tb.addEventListener("click",function(){
+    var v=document.getElementById("typeInput").value.trim();
+    if(!v){showMsg("warn","Ketik dulu bacaanmu.","Tulis dengan huruf Arab, lalu tekan Periksa.");return}
+    hideMsg(); showHeard(v,""); finishAttempt(evaluate(state.target.ar,v));
+  });
+}
+function paintListening(on){
+  var b=document.getElementById("micBtn"),w=document.getElementById("wave"),t=document.getElementById("micBtnText");
+  if(b)b.classList.toggle("listening",on);
+  if(w)w.classList.toggle("on",on);
+  if(t)t.textContent=on?"Mendengarkan… ketuk untuk selesai":"Tekan & langsung baca";
+}
+function showHeard(text,hint){
+  var box=document.getElementById("heardBox"); if(!box)return;
+  box.classList.add("on");
+  document.getElementById("heardText").textContent=text||"…";
+  document.getElementById("heardHint").textContent=hint||"";
+}
+function hideHeard(){var b=document.getElementById("heardBox");if(b)b.classList.remove("on")}
+function showMsg(kind,title,body){
+  var m=document.getElementById("micMsg"); if(!m)return;
+  m.className="msg on "+kind; m.innerHTML="<b>"+esc(title)+"</b>"+esc(body);
+}
+function hideMsg(){var m=document.getElementById("micMsg");if(m)m.className="msg"}
+function hideResult(){var r=document.getElementById("micResult");if(r){r.className="result";r.innerHTML=""}}
+var STATUS_TXT={good:"Benar",near:"Hampir",bad:"Belum tepat",miss:"Terlewat"};
+function paintResult(ev,live){
+  var r=document.getElementById("micResult"); if(!r)return;
+  var good=ev.words.filter(function(w){return w.status==="good"}).length;
+  var verdict=live?"Terus baca…":ev.score===100?"Masya Allah, benar semua!":
+    ev.score>=70?"Bagus, sedikit lagi!":ev.score>=40?"Terus berlatih, kamu bisa.":"Belum tepat — coba lagi pelan-pelan.";
+  var sub=live?"Penilaian sementara selagi kamu membaca.":
+    good+" dari "+ev.words.length+" kata benar"+(ev.score<100?". Perhatikan kata yang ditandai, lalu coba lagi.":".");
+  r.className="result on";
+  r.innerHTML='<div class="score-row"><span class="score-ring" style="--p:'+ev.score+'"><i>'+ev.score+'</i></span>'
+   +'<span><p class="verdict">'+esc(verdict)+'</p><p class="verdict-sub">'+esc(sub)+'</p></span></div>'
+   +'<div class="chips">'+ev.words.map(function(w){
+      return '<span class="chip '+w.status+'"><span class="ar" lang="ar">'+esc(w.ar)+'</span><small>'
+        +STATUS_TXT[w.status]+(w.status!=="good"&&w.heard?' · terdengar: <span lang="ar">'+esc(w.heard)+'</span>':"")+'</small></span>';
+    }).join("")+'</div>'
+   +(live?"":'<div class="mic-actions"><button type="button" class="btn ghost" id="retryBtn">Coba lagi</button>'
+     +(state.target&&state.target.next?'<button type="button" class="btn" id="nextBtn">Berikutnya →</button>':"")+'</div>');
+  var rb=document.getElementById("retryBtn"); if(rb)rb.addEventListener("click",startListening);
+  var nb=document.getElementById("nextBtn"); if(nb)nb.addEventListener("click",function(){state.target.next()});
+}
+function finishAttempt(ev){
+  paintResult(ev,false);
+  var t=state.target;
+  state.attempts.unshift({ar:t.ar,ctx:t.ctx||"Latihan",score:ev.score,heard:ev.heard});
+  var key=t.ctx||t.ar;
+  if(!state.best[key]||ev.score>state.best[key])state.best[key]=ev.score;
+  if(t.lessonId&&ev.score>=70)state.done[t.lessonId]=true;
+}
+function setTarget(t){ state.target=t; }
+
+/* ================= views ================= */
+function ageTip(){return '<div class="age-tip">'+AGES[state.age].tip+'</div>'}
+
+function viewBelajar(){
+  if(state.lesson)return viewLesson();
+  var h=ageTip();
+  h+='<h2 style="margin-top:0">Mulai dari mana?</h2><p class="sub">Enam jilid dari huruf pertama sampai tartil. Buka pelajaran, pilih kata, tekan mic, dan baca — koreksinya langsung muncul.</p>';
+  JILID.forEach(function(j){
+    h+='<div class="jilid-head"><span class="num ar">'+["","١","٢","٣","٤","٥","٦"][j.n]+'</span><h2>'+esc(j.t)+'</h2><p>'+esc(j.d)+'</p></div>';
+    h+='<div class="grid c3">';
+    LESSONS.filter(function(l){return l.j===j.n}).forEach(function(l){
+      var best=state.best[l.t];
+      h+='<button type="button" class="lesson-card" data-lesson="'+l.id+'">'
+        +'<span class="tag'+(l.lv==="Expert"||l.lv==="Tajwid"?" gold":"")+'">'+esc(l.lv)+'</span>'
+        +'<span class="ar" lang="ar">'+esc(l.items[0][0])+'</span><h3>'+esc(l.t)+'</h3><p>'+esc(l.goal)+'</p>'
+        +'<span class="foot"><span>'+(state.done[l.id]?'<span class="done-badge">✓ Selesai</span>':l.items.length+" latihan mic")+'</span>'
+        +(best!=null?'<span class="best">Terbaik '+best+'</span>':"<span>Buka →</span>")+'</span></button>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+function lessonTarget(l,i){
+  var it=l.items[i];
+  setTarget({ar:it[0],latin:it[1],arti:it[2],ctx:l.t,lessonId:l.id,
+    label:"Latihan "+(i+1)+" dari "+l.items.length+" · "+l.t,
+    next:i<l.items.length-1?function(){state.lessonIdx=i+1;lessonTarget(l,i+1);render(true)}:null});
+  state.lessonIdx=i;
+}
+function viewLesson(){
+  var l=LESSONS.filter(function(x){return x.id===state.lesson})[0];
+  if(!state.target||state.target.lessonId!==l.id)lessonTarget(l,state.lessonIdx||0);
+  var idx=state.lessonIdx||0;
+  var h='<button type="button" class="back" id="backBtn">← Semua pelajaran</button>';
+  h+='<span class="tag">Jilid '+l.j+' · '+esc(l.lv)+'</span><h2 style="margin-top:8px">'+esc(l.t)+'</h2><p class="sub">'+esc(l.goal)+'</p>';
+  h+='<div class="detail-grid"><div>';
+  h+='<div class="card"><p style="margin:0">'+esc(l.ex)+'</p><ul class="points">'
+    +l.pts.map(function(p){return "<li><span>"+esc(p)+"</span></li>"}).join("")+'</ul></div>';
+  h+='<h2>Latihan baca</h2><p class="sub" style="margin-bottom:4px">Pilih satu, lalu tekan mic dan baca langsung.</p>';
+  h+='<div class="practice-grid">'+l.items.map(function(it,i){
+    return '<button type="button" data-item="'+i+'" aria-pressed="'+(i===idx)+'"><span class="ar" lang="ar">'+esc(it[0])+'</span><small>'+esc(it[1])+'</small></button>';
+  }).join("")+'</div>';
+  h+='<button type="button" class="btn ghost" id="allBtn">Baca semua sekaligus</button>';
+  h+='</div><div>'+micPanelHTML()+'</div></div>';
+  return h;
+}
+function viewHuruf(){
+  var sel=LETTERS[state.letter];
+  if(!state.target||state.target.ctx!=="Papan huruf"||state.target.ar!==sel[2]){
+    setTarget({ar:sel[2],latin:sel[3],arti:sel[4],ctx:"Papan huruf",
+      label:"Ucapkan nama hurufnya: "+sel[1],
+      next:state.letter<LETTERS.length-1?function(){state.letter++;state.target=null;render(true)}:null});
+  }
+  var h='<h2 style="margin-top:0">Papan 29 huruf</h2><p class="sub">Ketuk huruf, lihat bentuk sambung dan makhrajnya, lalu ucapkan namanya ke mic. Huruf tunggal memang paling sulit didengar mesin — ucapkan nama lengkapnya, misalnya “bā’”, dengan jelas.</p>';
+  h+='<div class="detail-grid"><div><div class="letters">'
+    +LETTERS.map(function(x,i){
+      return '<button type="button" data-letter="'+i+'" aria-pressed="'+(i===state.letter)+'"><span class="ar" lang="ar">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[3])+'</small></button>';
+    }).join("")+'</div>';
+  var c=sel[0]==="ه"?"ه":sel[0];
+  h+='<div class="card" style="margin-top:16px"><h3>'+esc(sel[1])+' <span class="note">— '+esc(sel[4])+'</span></h3>'
+    +'<div class="forms">'
+    +'<div><span class="ar" lang="ar">'+esc(c)+'</span><small>Sendiri</small></div>'
+    +'<div><span class="ar" lang="ar">'+esc(c)+'ـ</span><small>Awal</small></div>'
+    +'<div><span class="ar" lang="ar">ـ'+esc(c)+'ـ</span><small>Tengah</small></div>'
+    +'<div><span class="ar" lang="ar">ـ'+esc(c)+'</span><small>Akhir</small></div>'
+    +'</div><p class="note" style="margin:10px 0 0">Harakatnya: <span class="ar" lang="ar" style="font-size:1.4rem">'+esc(c)+'َ '+esc(c)+'ِ '+esc(c)+'ُ '+esc(c)+'ْ</span> — a, i, u, mati.</p></div>';
+  h+='</div><div>'+micPanelHTML()+'</div></div>';
+  return h;
+}
+function ayatTarget(s,i){
+  var a=SURAHS[s].ayat[i];
+  setTarget({ar:a[0],latin:a[1],arti:a[2],ctx:SURAHS[s].name+" ayat "+(i+1),
+    label:SURAHS[s].name+" ayat "+(i+1)+" — baca satu ayat utuh",
+    next:i<SURAHS[s].ayat.length-1?function(){state.ayatIdx=i+1;ayatTarget(s,i+1);render(true)}:null});
+  state.ayatIdx=i;
+}
+function viewAyat(){
+  var s=SURAHS[state.surah];
+  if(!state.target||String(state.target.ctx).indexOf(s.name)!==0)ayatTarget(state.surah,state.ayatIdx||0);
+  var h='<h2 style="margin-top:0">Latihan ayat utuh</h2><p class="sub">Surah pendek dengan latin dan arti. Tekan “Baca ayat ini”, lalu mic — kata yang terlewat atau belum tepat langsung ditandai.</p>';
+  h+='<div class="surah-btns seg">'+SURAHS.map(function(x,i){
+    return '<button type="button" data-surah="'+i+'" aria-pressed="'+(i===state.surah)+'">'+esc(x.name)+'</button>'}).join("")+'</div>';
+  h+='<div class="detail-grid"><div>';
+  h+='<div class="jilid-head" style="margin-top:4px"><span class="num ar" lang="ar">'+esc(s.ar)+'</span><h2>'+esc(s.name)+'</h2><p>'+esc(s.info)+'</p></div>';
+  s.ayat.forEach(function(a,i){
+    h+='<article class="ayat'+(i===(state.ayatIdx||0)?" active":"")+'"><div class="top"><span class="no">'+(i+1)+'</span>'
+      +'<button type="button" class="read-btn" data-ayat="'+i+'">'+MIC_SVG+'Baca ayat ini</button></div>'
+      +'<p class="ar" lang="ar">'+esc(a[0])+'</p><p class="latin">'+esc(a[1])+'</p><p class="arti">'+esc(a[2])+'</p></article>';
+  });
+  h+='</div><div>'+micPanelHTML()+'</div></div>';
+  return h;
+}
+function viewKuis(){
+  if(!state.quiz){
+    var h='<h2 style="margin-top:0">Kuis berjenjang</h2><p class="sub">12 soal dari pemula sampai expert — huruf, harakat, tajwid, sampai bacaan khusus.</p>';
+    if(state.quizScore!=null)h+='<div class="age-tip"><b>Skor kuis terakhirmu: '+state.quizScore+' dari '+QUIZ.length+'.</b> Ulangi kapan saja untuk memperbaikinya.</div>';
+    h+='<div class="card" style="text-align:center;padding:34px 20px"><p class="ar" lang="ar" style="font-size:2.4rem;margin:0;color:var(--brand)">اِقْرَأْ</p>'
+      +'<p class="sub" style="margin:8px auto 18px">Jawaban langsung dibahas satu per satu, jadi kuisnya sekaligus belajar.</p>'
+      +'<button type="button" class="btn" id="startQuiz">Mulai kuis</button></div>';
+    return h;
+  }
+  var qz=state.quiz;
+  if(qz.i>=QUIZ.length){
+    return '<div class="card" style="text-align:center;padding:38px 20px;margin-top:8px">'
+      +'<p class="stat-num">'+qz.score+' / '+QUIZ.length+'</p>'
+      +'<h2>'+(qz.score===QUIZ.length?"Sempurna, masya Allah!":qz.score>=9?"Hebat, tinggal poles sedikit.":qz.score>=6?"Bagus — ulangi jilid yang masih goyah.":"Awal yang baik. Mulai lagi dari Jilid 1 ya.")+'</h2>'
+      +'<p class="sub" style="margin:6px auto 20px">Lanjutkan dengan latihan mic supaya ilmunya jadi bacaan.</p>'
+      +'<div class="mic-actions" style="max-width:420px;margin:0 auto"><button type="button" class="btn ghost" id="againQuiz">Ulangi kuis</button>'
+      +'<button type="button" class="btn" id="goBelajar">Latihan mic</button></div></div>';
+  }
+  var q=QUIZ[qz.i];
+  var h='<span class="tag">'+esc(q.lv)+'</span><h2 style="margin-top:8px">Soal '+(qz.i+1)+' dari '+QUIZ.length+'</h2>'
+    +'<div class="bar"><i style="width:'+Math.round(qz.i/QUIZ.length*100)+'%"></i></div>';
+  h+='<div class="card" style="margin-top:14px"><h3 style="font-size:1.15rem">'+esc(q.q)+'</h3>';
+  if(q.ar)h+='<p class="ar" lang="ar" style="font-size:3rem;text-align:center;margin:10px 0 0;color:var(--brand)">'+esc(q.ar)+'</p>';
+  h+='<div class="q-opts">'+q.opts.map(function(o,i){
+    var cls=qz.picked==null?"":i===q.a?"right":i===qz.picked?"wrong":"";
+    return '<button type="button" data-opt="'+i+'" class="'+cls+'" '+(qz.picked!=null?"disabled":"")+'>'
+      +(q.arOpts?'<span class="ar" lang="ar">'+esc(o)+'</span>':esc(o))+'</button>';
+  }).join("")+'</div>';
+  if(qz.picked!=null){
+    h+='<div class="msg on '+(qz.picked===q.a?"":"warn")+'" style="'+(qz.picked===q.a?"background:var(--good-bg);color:var(--good)":"")+'"><b>'
+      +(qz.picked===q.a?"Benar!":"Belum tepat.")+'</b>'+esc(q.why)+'</div>'
+      +'<div class="mic-actions"><button type="button" class="btn" id="nextQ">'+(qz.i===QUIZ.length-1?"Lihat hasil":"Soal berikutnya →")+'</button></div>';
+  }
+  return h+'</div>';
+}
+function viewProgres(){
+  var doneN=Object.keys(state.done).length;
+  var avg=state.attempts.length?Math.round(state.attempts.reduce(function(s,a){return s+a.score},0)/state.attempts.length):0;
+  var h='<h2 style="margin-top:0">Progres sesi ini</h2><p class="sub">Pelajaran terhitung selesai bila latihan mic-nya mencapai skor 70 atau lebih.</p>';
+  h+='<div class="grid c3">'
+    +'<div class="card"><p class="stat-num">'+doneN+'<span class="note"> / '+LESSONS.length+'</span></p><p class="note" style="margin:2px 0 0">Pelajaran selesai</p><div class="bar"><i style="width:'+Math.round(doneN/LESSONS.length*100)+'%"></i></div></div>'
+    +'<div class="card"><p class="stat-num">'+state.attempts.length+'</p><p class="note" style="margin:2px 0 0">Kali latihan mic / teks</p></div>'
+    +'<div class="card"><p class="stat-num">'+(state.attempts.length?avg:"—")+'</p><p class="note" style="margin:2px 0 0">Rata-rata skor bacaan'+(state.quizScore!=null?' · kuis '+state.quizScore+'/'+QUIZ.length:"")+'</p></div></div>';
+  h+='<h2>Per jilid</h2><div class="grid c2">';
+  JILID.forEach(function(j){
+    var ls=LESSONS.filter(function(l){return l.j===j.n});
+    var d=ls.filter(function(l){return state.done[l.id]}).length;
+    h+='<div class="card"><b>'+esc(j.t)+'</b><div class="bar"><i style="width:'+Math.round(d/ls.length*100)+'%"></i></div>'
+      +'<p class="note" style="margin:0">'+d+' dari '+ls.length+' pelajaran selesai</p></div>';
+  });
+  h+='</div><h2>Riwayat latihan</h2>';
+  if(!state.attempts){
+    h+='';
+  }
+  if(!state.attempts.length){
+    h+='<div class="card" style="text-align:center;padding:30px 20px"><p class="sub" style="margin:0 auto 16px">Belum ada latihan di sesi ini. Satu kata saja dulu — tekan mic dan baca.</p>'
+      +'<button type="button" class="btn" id="goBelajar2">Mulai belajar</button></div>';
+  }else{
+    h+='<div class="card" style="padding:6px 18px"><table class="hist"><thead><tr><th>Bacaan</th><th>Skor</th><th>Bagian</th></tr></thead><tbody>'
+      +state.attempts.slice(0,20).map(function(a){
+        return '<tr><td><span class="ar" lang="ar">'+esc(a.ar)+'</span></td><td><b style="color:'+(a.score>=70?"var(--good)":a.score>=40?"var(--near)":"var(--bad)")+'">'+a.score+'</b></td><td class="note">'+esc(a.ctx)+'</td></tr>';
+      }).join("")+'</tbody></table></div>';
+  }
+  return h;
+}
+
+/* ================= shell ================= */
+var TABS=[
+ ["belajar","Belajar",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>'],
+ ["huruf","Huruf",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>'],
+ ["ayat","Ayat",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/></svg>'],
+ ["kuis","Kuis",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>'],
+ ["progres","Progres",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg>']];
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=TABS.map(function(t){
+    return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(state.view===t[0])+'">'+t[2]+t[1]+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
+    b.addEventListener("click",function(){
+      if(listening)stopRec();
+      state.view=b.getAttribute("data-tab");
+      if(state.view!=="belajar")state.lesson=null;
+      state.target=null; state.ayatIdx=state.ayatIdx||0;
+      render();
+    });
+  });
+}
+function renderAges(){
+  document.getElementById("ageSeg").innerHTML=Object.keys(AGES).map(function(k){
+    return '<button type="button" data-age="'+k+'" aria-pressed="'+(state.age===k)+'">'+AGES[k].t+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-age]"),function(b){
+    b.addEventListener("click",function(){
+      state.age=b.getAttribute("data-age"); state.arSize=AGES[state.age].size; applySize(); render();
+    });
+  });
+}
+function applySize(){document.documentElement.style.setProperty("--ar-size",state.arSize+"rem")}
+function scrollToMic(){
+  var p=document.getElementById("micPanel");
+  if(p&&window.innerWidth<920)p.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function render(keepScroll){
+  renderTabs(); renderAges();
+  app.innerHTML=state.view==="belajar"?viewBelajar():state.view==="huruf"?viewHuruf():
+    state.view==="ayat"?viewAyat():state.view==="kuis"?viewKuis():viewProgres();
+  bindMic(); bindView();
+  if(keepScroll)scrollToMic();
+}
+function bindView(){
+  Array.prototype.forEach.call(app.querySelectorAll("[data-lesson]"),function(b){
+    b.addEventListener("click",function(){state.lesson=b.getAttribute("data-lesson");state.lessonIdx=0;state.target=null;render();
+      document.getElementById("tabs").scrollIntoView({behavior:"smooth"})});
+  });
+  var back=document.getElementById("backBtn");
+  if(back)back.addEventListener("click",function(){state.lesson=null;state.target=null;render()});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-item]"),function(b){
+    b.addEventListener("click",function(){
+      var l=LESSONS.filter(function(x){return x.id===state.lesson})[0];
+      lessonTarget(l,+b.getAttribute("data-item")); render(true);
+    });
+  });
+  var all=document.getElementById("allBtn");
+  if(all)all.addEventListener("click",function(){
+    var l=LESSONS.filter(function(x){return x.id===state.lesson})[0];
+    setTarget({ar:l.items.map(function(i){return i[0]}).join(" "),
+      latin:l.items.map(function(i){return i[1]}).join(" · "),arti:"",
+      ctx:l.t,lessonId:l.id,label:"Semua latihan "+l.t+" — baca berurutan",next:null});
+    render(true);
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-letter]"),function(b){
+    b.addEventListener("click",function(){state.letter=+b.getAttribute("data-letter");state.target=null;render(true)});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-surah]"),function(b){
+    b.addEventListener("click",function(){state.surah=+b.getAttribute("data-surah");state.ayatIdx=0;state.target=null;render()});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-ayat]"),function(b){
+    b.addEventListener("click",function(){ayatTarget(state.surah,+b.getAttribute("data-ayat"));render(true)});
+  });
+  var sq=document.getElementById("startQuiz");
+  if(sq)sq.addEventListener("click",function(){state.quiz={i:0,score:0,picked:null};render()});
+  var aq=document.getElementById("againQuiz");
+  if(aq)aq.addEventListener("click",function(){state.quiz={i:0,score:0,picked:null};render()});
+  ["goBelajar","goBelajar2"].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b)b.addEventListener("click",function(){state.view="belajar";state.lesson=null;state.target=null;render()});
+  });
+  Array.prototype.forEach.call(app.querySelectorAll("[data-opt]"),function(b){
+    b.addEventListener("click",function(){
+      var qz=state.quiz; if(!qz||qz.picked!=null)return;
+      qz.picked=+b.getAttribute("data-opt");
+      if(qz.picked===QUIZ[qz.i].a)qz.score++;
+      render();
+    });
+  });
+  var nq=document.getElementById("nextQ");
+  if(nq)nq.addEventListener("click",function(){
+    state.quiz.i++; state.quiz.picked=null;
+    if(state.quiz.i>=QUIZ.length)state.quizScore=state.quiz.score;
+    render();
+  });
+}
+document.getElementById("fontUp").addEventListener("click",function(){state.arSize=Math.min(4.2,+(state.arSize+0.3).toFixed(1));applySize()});
+document.getElementById("fontDown").addEventListener("click",function(){state.arSize=Math.max(1.8,+(state.arSize-0.3).toFixed(1));applySize()});
+
+applySize(); setMicStatus(); render();
+</script>
+</body>
+</html>
